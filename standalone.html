@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#100826" />
+    <title>DEADLINE — Your Time. Your World. Your Priorities.</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='12' y1='8' x2='52' y2='14' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23f5d0fe'/%3E%3Cstop offset='50%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3ClinearGradient id='s' x1='22' y1='20' x2='42' y2='52' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23e9d5ff'/%3E%3Cstop offset='50%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%23f472b6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%2312092a'/%3E%3Cpath d='M20 14 H44 C44 22 38 29 33 32 C38 35 44 42 44 50 H20 C20 42 26 35 31 32 C26 29 20 22 20 14 Z' fill='rgba(196,181,253,0.18)' stroke='%23e9d5ff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M24 22 Q32 20 40 22 C38.5 26 35.5 29 32 30.5 C28.5 29 25.5 26 24 22 Z' fill='url(%23s)'/%3E%3Cpath d='M22 49 C23 45 27.5 41.5 32 40.5 C36.5 41.5 41 45 42 49 Z' fill='url(%23s)'/%3E%3Cline x1='32' y1='31' x2='32' y2='42' stroke='%23f5d0fe' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='16' y='9' width='32' height='5.5' rx='2.75' fill='url(%23c)'/%3E%3Crect x='16' y='49.5' width='32' height='5.5' rx='2.75' fill='url(%23c)'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/index.css?v=6" />
+    <style>
+      [hidden] { display: none !important; }
+      .modal-backdrop[hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Smooth Entrance Loader -->
+      <div class="splash-screen" id="splash-screen" aria-hidden="true">
+        <span id="splash-logo-slot"></span>
+        <div class="splash-brand">DEADLINE</div>
+        <div class="splash-sub">Your Time. Your World. Your Priorities.</div>
+        <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+      </div>
+
+      <!-- Dynamic Immersive Background -->
+      <div class="cosmic-bg" aria-hidden="true">
+        <div class="aurora-orb aurora-1"></div>
+        <div class="aurora-orb aurora-2"></div>
+        <div class="aurora-orb aurora-3"></div>
+        <div class="cosmic-grid"></div>
+        <div class="float-shape shape-ring" style="--depth:22px"></div>
+        <div class="float-shape shape-prism" style="--depth:-26px"></div>
+        <div class="float-shape shape-sphere" style="--depth:18px"></div>
+        <div class="float-shape shape-ring-sm"></div>
+        <canvas id="cosmic-canvas" class="cosmic-canvas"></canvas>
+        <div class="cursor-glow"></div>
+      </div>
+
+      <!-- Floating Pill Navigation -->
+      <header class="top-nav">
+        <div class="nav-bar">
+          <button type="button" class="brand" id="brand-home-btn" aria-label="DEADLINE home">
+            <span id="nav-logo-slot"></span>
+            <span class="brand-wordmark">DEADLINE</span>
+          </button>
+
+          <nav class="nav-links" aria-label="Main navigation">
+            <button type="button" class="nav-link active" data-nav="home" aria-current="page"><span>Home</span></button>
+            <button type="button" class="nav-link" data-nav="dashboard"><span>Dashboard</span></button>
+            <button type="button" class="nav-link" data-nav="tasks"><span>My Tasks</span><span class="nav-count" id="nav-pending-count">0</span></button>
+            <button type="button" class="nav-link" data-nav="completed"><span>Completed</span><span class="nav-count" id="nav-completed-count">0</span></button>
+            <button type="button" class="nav-link" data-nav="calendar"><span>Calendar</span></button>
+          </nav>
+
+          <div class="nav-right">
+            <div class="nav-clock-pill" aria-label="Current time">
+              <span class="nav-clock-dot" aria-hidden="true"></span>
+              <span id="nav-clock">12:00 PM</span>
+            </div>
+            <div class="profile-wrap" id="profile-wrap">
+              <button type="button" class="profile-btn profile-btn-minimal" id="profile-btn" aria-expanded="false" aria-haspopup="dialog" aria-label="Workspace settings"></button>
+              <div class="profile-popover" id="profile-popover" role="dialog" aria-label="Workspace settings" hidden></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Views -->
+      <main class="container main-content">
+        <!-- HOME HERO VIEW -->
+        <section id="view-home" class="hero-section view-enter" aria-label="Welcome hero"></section>
+
+        <!-- DASHBOARD HEADER, STATS, PROGRESS, COMING UP NEXT -->
+        <section id="view-dashboard-top" class="view-enter" style="display:flex;flex-direction:column;gap:22px;" hidden>
+          <div class="page-header-row">
+            <div>
+              <div class="page-eyebrow"><span data-icon="calendar14"></span><span id="dash-date"></span></div>
+              <h1 class="page-title" id="dash-greeting">Welcome back.</h1>
+              <p class="page-subtitle">Your Time. Your World. Your Priorities.</p>
+            </div>
+            <button type="button" class="btn-glow" id="dash-new-btn"><span data-icon="plus17"></span> New Task</button>
+          </div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="glass-panel progress-strip" id="dash-progress"></div>
+          <div id="coming-up-wrap"></div>
+        </section>
+
+        <!-- MY TASKS HEADER -->
+        <section id="view-tasks-top" class="page-header-row view-enter" hidden>
+          <div>
+            <h1 class="page-title">My Tasks</h1>
+            <p class="page-subtitle">Create, prioritise, and track every live countdown.</p>
+          </div>
+          <button type="button" class="btn-glow" id="tasks-new-btn"><span data-icon="plus17"></span> New Task</button>
+        </section>
+
+        <!-- COMPLETED HEADER -->
+        <section id="view-completed-top" class="view-enter" style="display:flex;flex-direction:column;gap:18px;" hidden>
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-title">Completed Archive</h1>
+              <p class="page-subtitle">Celebrate finished milestones or restore any task.</p>
+            </div>
+            <button type="button" class="btn-glow" id="completed-new-btn"><span data-icon="plus17"></span> New Task</button>
+          </div>
+          <div class="glass-panel progress-strip" id="comp-progress"></div>
+          <div class="completed-dolly-wrap" id="completed-dolly-wrap"></div>
+        </section>
+
+        <!-- CALENDAR VIEW -->
+        <section id="view-calendar" class="view-enter" style="display:flex;flex-direction:column;gap:20px;" hidden>
+          <div class="page-header-row">
+            <div>
+              <h1 class="page-title">Deadline Calendar</h1>
+              <p class="page-subtitle">Visualise your month and click any day to plan ahead.</p>
+            </div>
+            <button type="button" class="btn-glow" id="cal-new-btn"><span data-icon="plus17"></span> New Task</button>
+          </div>
+          <div class="calendar-grid-layout" id="calendar-layout"></div>
+        </section>
+
+        <!-- SHARED WORKBENCH (Dashboard / My Tasks / Completed) -->
+        <div class="workbench view-enter" id="workbench" hidden>
+          <section class="list-section" aria-label="Task list">
+            <div class="glass-panel list-toolbar">
+              <div class="list-header">
+                <div class="list-title-wrap">
+                  <h2 class="list-title" id="list-title">Task List</h2>
+                  <span class="list-count" id="list-count">0</span>
+                </div>
+                <div class="list-controls">
+                  <div class="search-wrap">
+                    <span class="search-icon" data-icon="search"></span>
+                    <input type="search" class="search-input" id="search-input" placeholder="Search tasks..." aria-label="Search tasks" />
+                    <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden><span data-icon="x11"></span></button>
+                  </div>
+                  <select class="control-select" id="sort-select" aria-label="Sort tasks">
+                    <option value="deadline-asc">Soonest first</option>
+                    <option value="deadline-desc">Latest first</option>
+                    <option value="priority-desc">Priority</option>
+                    <option value="created-desc">Newest added</option>
+                    <option value="title-asc">A – Z</option>
+                  </select>
+                </div>
+              </div>
+              <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filter tasks"></div>
+            </div>
+            <div id="tasks-container"></div>
+          </section>
+
+          <div class="side-column" id="side-column">
+            <div class="dolly-dock" id="dolly-dock" aria-label="Dolly 3D Personal Deadline Assistant">
+              <div class="dolly-bubble mood-greeting is-visible" id="dolly-bubble" role="status" aria-live="polite">
+                <div class="dolly-bubble-tag" id="dolly-bubble-tag">Hello</div>
+                <div class="dolly-bubble-text" id="dolly-bubble-text">Hello! Ready to make today productive?</div>
+              </div>
+
+              <div class="dolly-dock-info">
+                <div class="dolly-name-row">
+                  <span class="dolly-status-dot mood-greeting" id="dolly-status-dot"></span>
+                  <span class="dolly-name">Dolly</span>
+                  <span class="dolly-role">· 3D Assistant</span>
+                </div>
+                <p class="dolly-caption" id="dolly-caption">Hello! Ready to make today productive?</p>
+                <button type="button" class="dolly-pill-btn" id="dolly-summary-btn" aria-expanded="false">Ask Dolly</button>
+              </div>
+
+              <button type="button" class="dolly-stage-btn" id="dolly-stage-btn" aria-label="Open Dolly assistant panel" aria-expanded="false">
+                <div id="dolly-dock-character"></div>
+              </button>
+
+              <div class="dolly-panel" id="dolly-panel" role="dialog" aria-label="Dolly assistant summary" hidden></div>
+            </div>
+
+            <div class="glass-panel form-panel" id="form-panel">
+              <h2 class="panel-heading">Add New Task</h2>
+              <form class="task-form" id="add-task-form" novalidate></form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- CREATE / EDIT TASK MODAL -->
+    <div class="modal-backdrop" id="task-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="task-modal-title" hidden>
+      <div class="modal-panel">
+        <div class="modal-head">
+          <div>
+            <h2 id="task-modal-title" class="modal-title">Edit Task</h2>
+            <p class="modal-subtitle" id="task-modal-sub">Update task details, priority, or deadline.</p>
+          </div>
+          <button type="button" class="modal-close" id="task-modal-close" aria-label="Close modal">
+            <span data-icon="x16"></span>
+          </button>
+        </div>
+        <form class="task-form" id="modal-task-form" novalidate></form>
+      </div>
+    </div>
+
+    <!-- TOASTS -->
+    <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        const TASKS_KEY = 'deadline_planner_tasks_v1';
+        const PROFILE_KEY = 'deadline_planner_profile_v1';
+        const ALERTS_KEY = 'deadline_planner_alerts_v1';
+        const MS_MINUTE = 60 * 1000;
+        const MS_HOUR = 60 * MS_MINUTE;
+        const MS_DAY = 24 * MS_HOUR;
+        const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const PRIORITY_META = {
+          high: { label: 'High', weight: 3 },
+          medium: { label: 'Medium', weight: 2 },
+          low: { label: 'Low', weight: 1 },
+        };
+
+        function icon(size, paths) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+        }
+
+        const ICONS = {
+          plus17: icon(17, '<path d="M12 5v14M5 12h14"/>'),
+          plus15: icon(15, '<path d="M12 5v14M5 12h14"/>'),
+          arrowRight: icon(14, '<path d="M5 12h14M12 5l7 7-7 7"/>'),
+          search: icon(14, '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
+          x11: icon(11, '<path d="M18 6 6 18M6 6l12 12"/>'),
+          x14: icon(14, '<path d="M18 6 6 18M6 6l12 12"/>'),
+          x15: icon(15, '<path d="M18 6 6 18M6 6l12 12"/>'),
+          x16: icon(16, '<path d="M18 6 6 18M6 6l12 12"/>'),
+          listTodo: icon(17, '<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4M13 6h8M13 12h8M13 18h8"/>'),
+          clock17: icon(17, '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+          clock11: icon(11, '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+          checkCircle17: icon(17, '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'),
+          checkCircle24: icon(24, '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'),
+          alertCircle17: icon(17, '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>'),
+          alertCircle13: icon(13, '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>'),
+          calendar14: icon(14, '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+          calendar12: icon(12, '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+          flame: icon(18, '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'),
+          sparkles13: icon(13, '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>'),
+          chevL: icon(16, '<path d="m15 18-6-6 6-6"/>'),
+          chevR: icon(16, '<path d="m9 18 6-6-6-6"/>'),
+          check13: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+          check14: icon(14, '<path d="M20 6 9 17l-5-5"/>'),
+          pencil: icon(14, '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>'),
+          trash: icon(14, '<path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>'),
+          rotateCcw: icon(14, '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
+          inbox: icon(24, '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>'),
+          user16: icon(16, '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+          user18: icon(18, '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>'),
+        };
+
+        function buildHourglassHTML(size, uid) {
+          const dim = size === 'splash' ? 56 : size === 'hero' ? 38 : 24;
+          return `<span class="hg-badge hg-${size}" aria-hidden="true">
+            <svg class="hg-svg" width="${dim}" height="${dim}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hgCap-${uid}" x1="12" y1="8" x2="52" y2="14" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f5d0fe"/><stop offset="42%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#f472b6"/>
+                </linearGradient>
+                <linearGradient id="hgGlass-${uid}" x1="18" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.42)"/><stop offset="35%" stop-color="rgba(196,181,253,0.16)"/><stop offset="72%" stop-color="rgba(244,114,182,0.12)"/><stop offset="100%" stop-color="rgba(255,255,255,0.34)"/>
+                </linearGradient>
+                <linearGradient id="hgSandTop-${uid}" x1="22" y1="20" x2="42" y2="31" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e9d5ff"/><stop offset="50%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+                <linearGradient id="hgSandBot-${uid}" x1="20" y1="40" x2="44" y2="52" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f472b6"/><stop offset="45%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#6d28d9"/>
+                </linearGradient>
+                <linearGradient id="hgStream-${uid}" x1="32" y1="31" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f5d0fe"/><stop offset="60%" stop-color="#c084fc"/><stop offset="100%" stop-color="#f472b6"/>
+                </linearGradient>
+                <linearGradient id="hgStroke-${uid}" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/><stop offset="48%" stop-color="#c4b5fd" stop-opacity="0.72"/><stop offset="100%" stop-color="#fbcfe8" stop-opacity="0.85"/>
+                </linearGradient>
+                <radialGradient id="hgGlow-${uid}" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e879f9" stop-opacity="0.55"/><stop offset="55%" stop-color="#8b5cf6" stop-opacity="0.18"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="32" cy="32" r="24" fill="url(#hgGlow-${uid})"/>
+              <line x1="17" y1="11" x2="17" y2="53" stroke="rgba(233,213,255,0.28)" stroke-width="1.6" stroke-linecap="round"/>
+              <line x1="47" y1="11" x2="47" y2="53" stroke="rgba(251,207,232,0.26)" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M20 12 H44 C44 21 38 28.5 33.4 31.2 C32.6 31.7 32.6 32.3 33.4 32.8 C38 35.5 44 43 44 52 H20 C20 43 26 35.5 30.6 32.8 C31.4 32.3 31.4 31.7 30.6 31.2 C26 28.5 20 21 20 12 Z" fill="url(#hgGlass-${uid})" stroke="url(#hgStroke-${uid})" stroke-width="1.8" stroke-linejoin="round"/>
+              <path class="hg-sand-top" d="M23.5 21.5 Q32 19.6 40.5 21.5 C39.1 25.8 35.8 29.2 32 30.6 C28.2 29.2 24.9 25.8 23.5 21.5 Z" fill="url(#hgSandTop-${uid})"/>
+              <ellipse cx="32" cy="21.5" rx="8.5" ry="1.8" fill="#f5d0fe" opacity="0.65"/>
+              <path class="hg-sand-bottom" d="M21.8 50.8 C22.8 46.2 27.6 42.6 32 41.6 C36.4 42.6 41.2 46.2 42.2 50.8 Z" fill="url(#hgSandBot-${uid})"/>
+              <path d="M26 48.2 Q32 43.8 38 48.2" stroke="#fde4f2" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
+              <line class="hg-stream" x1="32" y1="30.8" x2="32" y2="42.5" stroke="url(#hgStream-${uid})" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="3.2 2.4"/>
+              <circle class="hg-grain g1" cx="32" cy="33" r="1.05" fill="#fdf4ff"/>
+              <circle class="hg-grain g2" cx="32" cy="36.5" r="0.95" fill="#f9a8d4"/>
+              <path d="M23.2 15.5 C23.8 21.5 26.8 26.4 29.8 28.8" stroke="rgba(255,255,255,0.68)" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M23.6 48.2 C24.6 42.8 27.5 38.6 30 35.8" stroke="rgba(255,255,255,0.52)" stroke-width="1.35" stroke-linecap="round"/>
+              <rect x="15.5" y="7.5" width="33" height="5.2" rx="2.6" fill="url(#hgCap-${uid})"/>
+              <rect x="19" y="8.6" width="20" height="1.4" rx="0.7" fill="rgba(255,255,255,0.55)"/>
+              <rect x="15.5" y="51.3" width="33" height="5.2" rx="2.6" fill="url(#hgCap-${uid})"/>
+              <rect x="19" y="52.4" width="20" height="1.4" rx="0.7" fill="rgba(255,255,255,0.48)"/>
+            </svg>
+          </span>`;
+        }
+
+        const splashSlot = document.getElementById('splash-logo-slot');
+        if (splashSlot) splashSlot.innerHTML = buildHourglassHTML('splash', 'splash');
+        const navSlot = document.getElementById('nav-logo-slot');
+        if (navSlot) navSlot.innerHTML = buildHourglassHTML('nav', 'nav');
+
+        document.querySelectorAll('[data-icon]').forEach((el) => {
+          const k = el.getAttribute('data-icon');
+          if (ICONS[k]) el.innerHTML = ICONS[k];
+        });
+
+        function esc(s) {
+          return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function trunc(s, max = 26) {
+          const c = String(s || '').trim();
+          return c.length <= max ? c : `${c.slice(0, max - 1).trim()}…`;
+        }
+        function pad2(n) { return String(n).padStart(2, '0'); }
+        function toLocalParts(d) {
+          return { deadlineDate: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`, deadlineTime: `${pad2(d.getHours())}:${pad2(d.getMinutes())}` };
+        }
+        function getDeadlineMs(t) {
+          const [y, m, d] = String(t.deadlineDate || '').split('-').map(Number);
+          const [hh, mm] = String(t.deadlineTime || '23:59').split(':').map(Number);
+          if ([y, m, d, hh, mm].some(Number.isNaN)) return Date.now();
+          return new Date(y, m - 1, d, hh, mm, 0, 0).getTime();
+        }
+        function isOverdue(t, nowMs) { return !t.completed && getDeadlineMs(t) < nowMs; }
+        function plural(n, u) { return `${n} ${u}${n === 1 ? '' : 's'}`; }
+
+        function getCountdown(task, nowMs) {
+          if (task.completed) return { label: 'Completed', compact: 'Done', cls: 'is-done', overdue: false };
+          const diff = getDeadlineMs(task) - nowMs;
+          if (diff < 0) {
+            const ov = Math.abs(diff);
+            const d = Math.floor(ov / MS_DAY);
+            const h = Math.floor((ov % MS_DAY) / MS_HOUR);
+            const m = Math.floor((ov % MS_HOUR) / MS_MINUTE);
+            const label = d >= 1 ? `Overdue by ${plural(d, 'day')}` : h >= 1 ? `Overdue by ${plural(h, 'hour')}` : m >= 1 ? `Overdue by ${plural(m, 'min')}` : 'Overdue';
+            return { label, compact: 'OVERDUE', cls: 'is-overdue', overdue: true };
+          }
+          const d = Math.floor(diff / MS_DAY);
+          const h = Math.floor((diff % MS_DAY) / MS_HOUR);
+          const m = Math.floor((diff % MS_HOUR) / MS_MINUTE);
+          const s = Math.floor((diff % MS_MINUTE) / 1000);
+          let label, compact;
+          if (d >= 2) { label = `${d} days remaining`; compact = `${d}d ${h}h`; }
+          else if (d === 1) { label = h > 0 ? `1 day, ${h}h remaining` : '1 day remaining'; compact = `1d ${h}h`; }
+          else if (h >= 1) { label = h < 6 && m > 0 ? `${h}h ${m}m remaining` : `${plural(h, 'hour')} remaining`; compact = `${h}h ${m}m`; }
+          else if (m >= 1) { label = `${plural(m, 'minute')} remaining`; compact = `${m}m ${pad2(s)}s`; }
+          else { label = `${Math.max(1, s)}s remaining`; compact = `${Math.max(1, s)}s`; }
+          return { label, compact, cls: diff <= 24 * MS_HOUR ? 'is-soon' : '', overdue: false };
+        }
+
+        function getElapsedPct(task, nowMs) {
+          if (task.completed) return 100;
+          const created = new Date(task.createdAt).getTime();
+          const dl = getDeadlineMs(task);
+          if (Number.isNaN(created) || dl <= created || nowMs >= dl) return 100;
+          if (nowMs <= created) return 0;
+          return Math.min(100, Math.max(6, Math.round(((nowMs - created) / (dl - created)) * 100)));
+        }
+
+        function formatDeadline(dateStr, timeStr) {
+          const target = new Date(getDeadlineMs({ deadlineDate: dateStr, deadlineTime: timeStr }));
+          const now = new Date();
+          const dateLabel = target.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: target.getFullYear() !== now.getFullYear() ? 'numeric' : undefined });
+          const timeLabel = target.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+          const st = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+          const tg = new Date(target.getFullYear(), target.getMonth(), target.getDate()).getTime();
+          const diff = Math.round((tg - st) / MS_DAY);
+          if (diff === 0) return `Today, ${timeLabel}`;
+          if (diff === 1) return `Tomorrow, ${timeLabel}`;
+          if (diff === -1) return `Yesterday, ${timeLabel}`;
+          return `${dateLabel}, ${timeLabel}`;
+        }
+
+        function formatHeaderDate(nowMs) {
+          return new Date(nowMs).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+        }
+        function formatClock(nowMs) {
+          return new Date(nowMs).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function getPreset(preset) {
+          const now = new Date();
+          if (preset === '2h') {
+            const t = new Date(now.getTime() + 2 * MS_HOUR);
+            t.setMinutes(Math.ceil(t.getMinutes() / 5) * 5, 0, 0);
+            return toLocalParts(t);
+          }
+          if (preset === '3d') {
+            const t = new Date(now);
+            t.setDate(t.getDate() + 3);
+            t.setHours(18, 0, 0, 0);
+            return toLocalParts(t);
+          }
+          const t = new Date(now);
+          t.setDate(t.getDate() + 1);
+          t.setHours(17, 0, 0, 0);
+          return toLocalParts(t);
+        }
+
+        function makeId(prefix) { return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`; }
+
+        function loadTasks() {
+          try {
+            const raw = localStorage.getItem(TASKS_KEY);
+            if (raw === null) return [];
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return [];
+            const userOnly = parsed.filter((t) => t && typeof t.id === 'string' && !t.id.startsWith('sample-'));
+            if (userOnly.length !== parsed.length) {
+              localStorage.setItem(TASKS_KEY, JSON.stringify(userOnly));
+            }
+            return userOnly;
+          } catch { return []; }
+        }
+        function loadProfile() {
+          try {
+            const raw = localStorage.getItem(PROFILE_KEY);
+            if (!raw) return { name: '', role: '' };
+            const p = JSON.parse(raw);
+            const name = p && typeof p.name === 'string' ? p.name.trim() : '';
+            const role = p && typeof p.role === 'string' ? p.role.trim() : '';
+            if (name.toLowerCase() === 'alex rivera') {
+              localStorage.removeItem(PROFILE_KEY);
+              return { name: '', role: '' };
+            }
+            return { name, role };
+          } catch { return { name: '', role: '' }; }
+        }
+        function loadAlerts() {
+          try {
+            const raw = localStorage.getItem(ALERTS_KEY);
+            if (!raw) return new Set();
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) return new Set();
+            const userOnly = parsed.filter((x) => typeof x === 'string' && !x.startsWith('sample-'));
+            if (userOnly.length !== parsed.length) {
+              localStorage.setItem(ALERTS_KEY, JSON.stringify(userOnly));
+            }
+            return new Set(userOnly);
+          } catch { return new Set(); }
+        }
+        function initials(n) {
+          const p = String(n || '').trim().split(/\s+/).filter(Boolean);
+          if (!p.length) return '';
+          if (p.length === 1) return p[0].slice(0, 2).toUpperCase();
+          return (p[0][0] + p[p.length - 1][0]).toUpperCase();
+        }
+
+        const todayObj = new Date();
+        const todayKey = `${todayObj.getFullYear()}-${pad2(todayObj.getMonth() + 1)}-${pad2(todayObj.getDate())}`;
+
+        const initialTasks = loadTasks();
+        const state = {
+          tasks: initialTasks,
+          profile: loadProfile(),
+          firedAlerts: loadAlerts(),
+          activeTab: 'home',
+          activeFilter: 'all',
+          searchQuery: '',
+          sortBy: 'deadline-asc',
+          modalOpen: false,
+          modalTaskId: null,
+          modalPresetDate: null,
+          justAddedId: null,
+          dollyFocusId: null,
+          deletingIds: new Set(),
+          menuOpen: false,
+          dollyPanelOpen: false,
+          bubbleVisible: true,
+          bubbleHovered: false,
+          dollyOverride: {
+            text: initialTasks.length === 0 ? "Hi! I'm Dolly. Let's plan your first task together!" : 'Hello! Ready to make today productive?',
+            mood: 'greeting',
+            tag: 'Hello',
+          },
+          toasts: [],
+          addPriority: 'medium',
+          modalPriority: 'medium',
+          calYear: todayObj.getFullYear(),
+          calMonth: todayObj.getMonth(),
+          calSelected: todayKey,
+        };
+
+        function saveTasks() { try { localStorage.setItem(TASKS_KEY, JSON.stringify(state.tasks.filter((t) => t && typeof t.id === 'string' && !t.id.startsWith('sample-')))); } catch {} }
+        function saveProfile() {
+          try {
+            const cleaned = { name: state.profile.name.trim(), role: state.profile.role.trim() };
+            if (!cleaned.name && !cleaned.role) localStorage.removeItem(PROFILE_KEY);
+            else localStorage.setItem(PROFILE_KEY, JSON.stringify(cleaned));
+          } catch {}
+        }
+        function saveAlerts() { try { localStorage.setItem(ALERTS_KEY, JSON.stringify([...state.firedAlerts])); } catch {} }
+        function clearAlertsForTask(id) {
+          const next = new Set();
+          state.firedAlerts.forEach((k) => { if (!k.startsWith(`${id}::`)) next.add(k); });
+          state.firedAlerts = next;
+          saveAlerts();
+        }
+
+        function computeStats(nowMs) {
+          let pending = 0, completed = 0, overdue = 0, dueSoon = 0;
+          const byPriority = { high: { active: 0, total: 0 }, medium: { active: 0, total: 0 }, low: { active: 0, total: 0 } };
+          for (const t of state.tasks) {
+            const p = byPriority[t.priority] ? t.priority : 'medium';
+            byPriority[p].total += 1;
+            if (t.completed) completed += 1;
+            else {
+              pending += 1;
+              byPriority[p].active += 1;
+              const diff = getDeadlineMs(t) - nowMs;
+              if (diff < 0) overdue += 1;
+              else if (diff <= 24 * MS_HOUR) dueSoon += 1;
+            }
+          }
+          const total = state.tasks.length;
+          return { total, pending, completed, overdue, dueSoon, completionRate: total > 0 ? Math.round((completed / total) * 100) : 0, byPriority };
+        }
+
+        // === REUSABLE 3D DOLLY CHARACTER MARKUP ===
+        function buildDollyHTML(mood, size, uid) {
+          const isHappy = mood === 'happy' || mood === 'excited';
+          const isGreeting = mood === 'greeting';
+          const isConcerned = mood === 'concerned';
+          const leftBrow = isConcerned ? 'M 15.2 24.4 Q 19 20.9 23.6 23.4' : isHappy ? 'M 15 21.4 Q 19 18.8 23.5 21.4' : 'M 15.2 22.8 Q 19 21 23.3 22.5';
+          const rightBrow = isConcerned ? 'M 30.4 23.4 Q 35 20.9 38.8 24.4' : isHappy ? 'M 30.5 21.4 Q 35 18.8 39 21.4' : 'M 30.7 22.5 Q 35 21 38.8 22.8';
+          const mouth = isHappy
+            ? '<path d="M 22.2 37.8 Q 27 43.4 31.8 37.8 Z" fill="#e15f8a" stroke="#b83e69" stroke-width="0.9" stroke-linejoin="round"/><path d="M 24.4 40.2 Q 27 41.8 29.6 40.2" fill="#ffb3cb"/>'
+            : isConcerned
+              ? '<ellipse cx="27" cy="39.3" rx="2.35" ry="1.95" fill="#db6c8f" opacity="0.9"/>'
+              : isGreeting
+                ? '<path d="M 22.8 37.8 Q 27 42.2 31.2 37.8" stroke="#be486f" stroke-width="1.9" stroke-linecap="round"/>'
+                : '<path d="M 23.3 38.2 Q 27 41.2 30.7 38.2" stroke="#be486f" stroke-width="1.7" stroke-linecap="round"/>';
+          const sparkles = isHappy
+            ? '<div class="dolly-sparkles"><span class="dolly-sparkle" style="top:8px;left:6px;background:#f472b6;color:#f472b6;animation-delay:0ms"></span><span class="dolly-sparkle" style="top:2px;right:8px;background:#c4b5fd;color:#c4b5fd;animation-delay:120ms"></span><span class="dolly-sparkle" style="top:34px;left:-2px;background:#fbbf24;color:#fbbf24;animation-delay:220ms"></span><span class="dolly-sparkle" style="top:40px;right:-2px;background:#34d399;color:#34d399;animation-delay:80ms"></span></div>'
+            : '';
+
+          return `<div class="dolly-rig size-${size} ${isHappy ? 'is-happy' : ''} ${mood === 'excited' ? 'is-excited' : ''} ${isGreeting ? 'is-greeting' : ''} ${isConcerned ? 'is-concerned' : ''}" data-dolly-rig="${uid}" aria-hidden="true">
+            <span class="dolly-shadow"></span>${sparkles}
+            <div class="dolly-scale-inner">
+              <div class="dolly-head-tilt">
+                <div class="dolly-hair-back"></div>
+                <div class="dolly-ear left"></div>
+                <div class="dolly-ear right"></div>
+                <div class="dolly-neck"></div>
+                <div class="dolly-arm left"></div>
+                <div class="dolly-arm right"></div>
+                <div class="dolly-body">
+                  <div class="dolly-collar"><span class="dolly-collar-flap"></span><span class="dolly-collar-flap"></span></div>
+                  <span class="dolly-tie"></span>
+                  <span class="dolly-skirt-trim"></span>
+                </div>
+                <div class="dolly-face">
+                  <svg class="dolly-face-svg" viewBox="0 0 54 48" fill="none">
+                    <defs>
+                      <radialGradient id="iris-${uid}" cx="42%" cy="38%" r="58%">
+                        <stop offset="0%" stop-color="#a78bfa"/><stop offset="46%" stop-color="#5b3ea6"/><stop offset="100%" stop-color="#261342"/>
+                      </radialGradient>
+                      <clipPath id="clL-${uid}"><ellipse cx="19" cy="29.5" rx="5.3" ry="5.7"/></clipPath>
+                      <clipPath id="clR-${uid}"><ellipse cx="35" cy="29.5" rx="5.3" ry="5.7"/></clipPath>
+                    </defs>
+                    <ellipse class="dolly-blush" cx="12.2" cy="35.6" rx="4.7" ry="2.7"/>
+                    <ellipse class="dolly-blush" cx="41.8" cy="35.6" rx="4.7" ry="2.7"/>
+                    <path d="${leftBrow}" stroke="#502c43" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="${rightBrow}" stroke="#502c43" stroke-width="1.5" stroke-linecap="round"/>
+                    <g class="dolly-eye-open">
+                      <ellipse cx="19" cy="29.5" rx="5.3" ry="5.7" fill="#fff"/>
+                      <g clip-path="url(#clL-${uid})"><g class="dolly-pupil-group"><ellipse cx="19" cy="29.8" rx="4" ry="4.5" fill="url(#iris-${uid})"/><circle cx="19" cy="30" r="2" fill="#1b0e30"/><ellipse cx="19" cy="32.6" rx="2.5" ry="1.2" fill="#f5d0fe" opacity="0.6"/><circle cx="17.1" cy="27.7" r="1.6" fill="#fff"/><circle cx="20.8" cy="31.3" r="0.75" fill="#fff" opacity="0.95"/></g><rect class="dolly-eyelid" x="13" y="23" width="12" height="13" fill="#fbd7cb"/></g>
+                      <path d="M 13.5 27.6 Q 19 22.6 24.5 27.6" stroke="#361c34" stroke-width="2" stroke-linecap="round"/>
+                      <ellipse cx="35" cy="29.5" rx="5.3" ry="5.7" fill="#fff"/>
+                      <g clip-path="url(#clR-${uid})"><g class="dolly-pupil-group"><ellipse cx="35" cy="29.8" rx="4" ry="4.5" fill="url(#iris-${uid})"/><circle cx="35" cy="30" r="2" fill="#1b0e30"/><ellipse cx="35" cy="32.6" rx="2.5" ry="1.2" fill="#f5d0fe" opacity="0.6"/><circle cx="33.1" cy="27.7" r="1.6" fill="#fff"/><circle cx="36.8" cy="31.3" r="0.75" fill="#fff" opacity="0.95"/></g><rect class="dolly-eyelid" x="29" y="23" width="12" height="13" fill="#fbd7cb"/></g>
+                      <path d="M 29.5 27.6 Q 35 22.6 40.5 27.6" stroke="#361c34" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                    <g class="dolly-eye-happy">
+                      <path d="M 14.2 30.8 Q 19 25.4 23.8 30.8" stroke="#361c34" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M 30.2 30.8 Q 35 25.4 39.8 30.8" stroke="#361c34" stroke-width="2.2" stroke-linecap="round"/>
+                    </g>
+                    <ellipse cx="27" cy="34.2" rx="1.15" ry="0.7" fill="#e59c90" opacity="0.72"/>
+                    ${mouth}
+                  </svg>
+                </div>
+                <div class="dolly-side-lock left"></div>
+                <div class="dolly-side-lock right"></div>
+                <div class="dolly-bangs"></div>
+                <div class="dolly-hairclip"></div>
+                <div class="dolly-bow"><span class="dolly-bow-loop left"></span><span class="dolly-bow-loop right"></span><span class="dolly-bow-knot"></span></div>
+              </div>
+            </div>
+          </div>`;
+        }
+
+        function getDollySummary(nowMs) {
+          const active = state.tasks.filter((t) => !t.completed);
+          const overdue = active.filter((t) => getDeadlineMs(t) < nowMs).sort((a, b) => getDeadlineMs(a) - getDeadlineMs(b));
+          const upcoming = active.filter((t) => { const d = getDeadlineMs(t) - nowMs; return d >= 0 && d <= 24 * MS_HOUR; }).sort((a, b) => getDeadlineMs(a) - getDeadlineMs(b));
+          const high = active.filter((t) => t.priority === 'high').sort((a, b) => getDeadlineMs(a) - getDeadlineMs(b));
+          const soonest = [...active].sort((a, b) => getDeadlineMs(a) - getDeadlineMs(b));
+          return {
+            pendingCount: active.length,
+            upcomingCount: upcoming.length,
+            overdueCount: overdue.length,
+            highPriorityCount: high.length,
+            nextTask: overdue[0] || upcoming[0] || high[0] || soonest[0] || null,
+            recommendedFilter: active.length === 0 && state.tasks.length > 0 ? 'completed' : overdue.length > 0 ? 'overdue' : high.length > 0 ? 'high' : active.length > 0 ? 'pending' : 'all',
+          };
+        }
+
+        function getSmartDollyMessage(stats, nowMs) {
+          if (state.tasks.length === 0) return { text: "Hi! I'm Dolly. Let's plan your first task together!", mood: 'greeting', tag: 'Hello' };
+          if (stats.pending === 0 && stats.completed > 0) return { text: "Yay! You completed all your tasks. I'm proud of you!", mood: 'excited', tag: 'Yay!' };
+          const active = state.tasks.filter((t) => !t.completed);
+          const overdue = active.filter((t) => getDeadlineMs(t) < nowMs).sort((a, b) => getDeadlineMs(a) - getDeadlineMs(b));
+          if (overdue.length > 0) {
+            return {
+              text: overdue.length === 1 ? `Oops! You have an overdue task: "${trunc(overdue[0].title, 26)}".` : `Oops! You have ${overdue.length} overdue tasks. Let's start with "${trunc(overdue[0].title, 22)}".`,
+              mood: 'concerned', tag: 'Heads up',
+            };
+          }
+          const soon = active.filter((t) => getDeadlineMs(t) - nowMs <= 24 * MS_HOUR).sort((a, b) => getDeadlineMs(a) - getDeadlineMs(b));
+          if (soon.length > 0) {
+            const diff = getDeadlineMs(soon[0]) - nowMs;
+            if (diff <= 30 * MS_MINUTE) { const m = Math.max(1, Math.ceil(diff / MS_MINUTE)); return { text: `Only ${m} ${m === 1 ? 'minute' : 'minutes'} left! Let's finish "${trunc(soon[0].title, 24)}".`, mood: 'concerned', tag: 'Urgent' }; }
+            if (diff <= MS_HOUR) return { text: `Attention! "${trunc(soon[0].title, 24)}" is due in ${Math.max(1, Math.round(diff / MS_MINUTE))} min.`, mood: 'concerned', tag: 'Heads up' };
+            return { text: `Heads up! "${trunc(soon[0].title, 24)}" is due within 24 hours.`, mood: 'concerned', tag: 'Heads up' };
+          }
+          const high = active.filter((t) => t.priority === 'high').sort((a, b) => getDeadlineMs(a) - getDeadlineMs(b));
+          if (high.length > 0) return { text: `Your high-priority task "${trunc(high[0].title, 24)}" needs attention.`, mood: 'focused', tag: 'Priority' };
+          return { text: `Hey! You have ${stats.pending} ${stats.pending === 1 ? 'activity' : 'activities'} waiting for you.`, mood: 'idle', tag: 'Dolly' };
+        }
+
+        let bubbleTimer = null;
+        let moodTimer = null;
+        function showDollySpeech(speech, ms = 5600) {
+          if (bubbleTimer) window.clearTimeout(bubbleTimer);
+          if (moodTimer) window.clearTimeout(moodTimer);
+          state.dollyOverride = speech;
+          state.bubbleVisible = true;
+          renderDolly(computeStats(Date.now()), Date.now());
+          if (state.activeTab === 'home') renderHero(computeStats(Date.now()), Date.now());
+          bubbleTimer = window.setTimeout(() => {
+            if (!state.bubbleHovered) { state.bubbleVisible = false; renderDolly(computeStats(Date.now()), Date.now()); }
+          }, ms);
+          if (speech) {
+            moodTimer = window.setTimeout(() => {
+              state.dollyOverride = null;
+              renderDolly(computeStats(Date.now()), Date.now());
+              if (state.activeTab === 'home') renderHero(computeStats(Date.now()), Date.now());
+            }, ms + 300);
+          }
+        }
+
+        function checkDeadlineAlerts(nowMs) {
+          const cands = [];
+          for (const task of state.tasks) {
+            if (task.completed) continue;
+            const diff = getDeadlineMs(task) - nowMs;
+            if (diff <= 0 || diff > 24 * MS_HOUR) continue;
+            let th = null, prio = 0, msg = '';
+            if (diff <= 30 * MS_MINUTE) { th = '30m'; prio = 3; msg = `Only ${Math.max(1, Math.ceil(diff / MS_MINUTE))} minutes left! Let's finish "${trunc(task.title, 26)}".`; }
+            else if (diff <= MS_HOUR) { th = '1h'; prio = 2; msg = `1-hour reminder: "${trunc(task.title, 26)}" is due in ${Math.round(diff / MS_MINUTE)} min.`; }
+            else { th = '24h'; prio = 1; msg = `Heads up! "${trunc(task.title, 26)}" is due in about ${Math.max(1, Math.round(diff / MS_HOUR))} hours.`; }
+            const key = `${task.id}::${task.deadlineDate}::${task.deadlineTime}::${th}`;
+            if (!state.firedAlerts.has(key)) cands.push({ prio, key, task, th, msg });
+          }
+          if (!cands.length) return;
+          cands.sort((a, b) => b.prio - a.prio);
+          const pick = cands[0];
+          state.firedAlerts.add(pick.key);
+          saveAlerts();
+          const delay = state.dollyOverride && state.dollyOverride.mood === 'greeting' ? 6000 : 140;
+          window.setTimeout(() => {
+            if (!state.tasks.some((x) => x.id === pick.task.id && !x.completed)) return;
+            const tag = pick.th === '30m' ? 'Urgent · 30m' : pick.th === '1h' ? 'Reminder · 1h' : 'Reminder · 24h';
+            showDollySpeech({ text: pick.msg, mood: 'concerned', tag }, 6800);
+            pushToast(pick.th === '30m' ? 'danger' : 'warning', pick.msg, 'View', () => jumpToTask('pending', pick.task.id), 6200);
+          }, delay);
+        }
+
+        // Toasts
+        const toastTimers = new Map();
+        function pushToast(type, message, actionLabel, onAction, ms = 4500) {
+          const id = makeId('toast');
+          state.toasts = [...state.toasts.slice(-2), { id, type, message, actionLabel, onAction }];
+          renderToasts();
+          toastTimers.set(id, window.setTimeout(() => dismissToast(id), ms));
+        }
+        function dismissToast(id) {
+          if (toastTimers.has(id)) { window.clearTimeout(toastTimers.get(id)); toastTimers.delete(id); }
+          state.toasts = state.toasts.filter((t) => t.id !== id);
+          renderToasts();
+        }
+        function renderToasts() {
+          const el = document.getElementById('toast-stack');
+          el.innerHTML = state.toasts.map((t) => `<div class="toast ${t.type}" role="status"><span class="toast-dot"></span><span class="toast-msg">${esc(t.message)}</span>${t.actionLabel ? `<button type="button" class="toast-undo" data-ta="${t.id}">${esc(t.actionLabel)}</button>` : ''}<button type="button" class="toast-x" data-td="${t.id}" aria-label="Dismiss">${ICONS.x14}</button></div>`).join('');
+          el.querySelectorAll('[data-ta]').forEach((b) => b.addEventListener('click', () => { const it = state.toasts.find((x) => x.id === b.dataset.ta); if (it && it.onAction) it.onAction(); dismissToast(b.dataset.ta); }));
+          el.querySelectorAll('[data-td]').forEach((b) => b.addEventListener('click', () => dismissToast(b.dataset.td)));
+        }
+
+        // Forms
+        function renderTaskForm(formEl, mode, initial) {
+          const prefix = mode === 'create' ? 'add-task' : 'modal-task';
+          if (mode === 'create') state.addPriority = initial.priority;
+          else state.modalPriority = initial.priority;
+
+          formEl.innerHTML = `
+            <div class="field">
+              <label class="field-label" for="${prefix}-title">Task title<span class="req">*</span></label>
+              <input id="${prefix}-title" type="text" class="input" placeholder="e.g., Ship creative landing page" value="${esc(initial.title)}" maxlength="100" />
+              <span id="${prefix}-title-err" class="field-error" role="alert" hidden>${ICONS.alertCircle13} Please enter a task title.</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="${prefix}-desc">Description</label>
+              <textarea id="${prefix}-desc" class="textarea" placeholder="Optional details or goals..." maxlength="320">${esc(initial.description)}</textarea>
+            </div>
+            <div class="field">
+              <span class="field-label">Priority</span>
+              <div class="priority-group" role="radiogroup">
+                ${['high', 'medium', 'low'].map((p) => `<button type="button" role="radio" aria-checked="${initial.priority === p}" class="priority-choice ${p} ${initial.priority === p ? 'selected' : ''}" data-p="${p}"><span class="dot ${p}"></span>${PRIORITY_META[p].label}</button>`).join('')}
+              </div>
+            </div>
+            <div class="field-row-2">
+              <div class="field">
+                <label class="field-label" for="${prefix}-date">Deadline date<span class="req">*</span></label>
+                <input id="${prefix}-date" type="date" class="input" value="${esc(initial.deadlineDate)}" />
+                <span id="${prefix}-date-err" class="field-error" role="alert" hidden>${ICONS.alertCircle13} Please select a date.</span>
+              </div>
+              <div class="field">
+                <label class="field-label" for="${prefix}-time">Deadline time</label>
+                <input id="${prefix}-time" type="time" class="input" value="${esc(initial.deadlineTime)}" />
+              </div>
+            </div>
+            <div class="quick-dates">
+              <span class="quick-dates-label">Quick set:</span>
+              <button type="button" class="quick-chip" data-preset="2h">+2 hours</button>
+              <button type="button" class="quick-chip" data-preset="tomorrow">Tomorrow</button>
+              <button type="button" class="quick-chip" data-preset="3d">+3 days</button>
+            </div>
+            <div class="form-footer">
+              ${mode === 'modal' ? '<button type="button" class="btn-glass btn-sm" id="modal-cancel-btn">Cancel</button>' : ''}
+              <button type="submit" class="btn-glow btn-sm ${mode === 'create' ? 'btn-full' : ''}">${mode === 'modal' && state.modalTaskId ? 'Save Changes' : 'Add Task'}</button>
+            </div>
+          `;
+
+          const titleIn = formEl.querySelector(`#${prefix}-title`);
+          const titleErr = formEl.querySelector(`#${prefix}-title-err`);
+          const dateIn = formEl.querySelector(`#${prefix}-date`);
+          const dateErr = formEl.querySelector(`#${prefix}-date-err`);
+          const timeIn = formEl.querySelector(`#${prefix}-time`);
+          const descIn = formEl.querySelector(`#${prefix}-desc`);
+
+          titleIn.addEventListener('input', () => { titleIn.classList.remove('has-error'); titleErr.hidden = true; });
+          dateIn.addEventListener('input', () => { dateIn.classList.remove('has-error'); dateErr.hidden = true; });
+          formEl.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => {
+            const p = b.dataset.p;
+            if (mode === 'create') state.addPriority = p; else state.modalPriority = p;
+            formEl.querySelectorAll('[data-p]').forEach((x) => { const s = x.dataset.p === p; x.classList.toggle('selected', s); x.setAttribute('aria-checked', String(s)); });
+          }));
+          formEl.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+            const nx = getPreset(b.dataset.preset); dateIn.value = nx.deadlineDate; timeIn.value = nx.deadlineTime; dateIn.classList.remove('has-error'); dateErr.hidden = true;
+          }));
+          if (mode === 'modal') formEl.querySelector('#modal-cancel-btn').addEventListener('click', closeModal);
+
+          formEl.onsubmit = (e) => {
+            e.preventDefault();
+            const title = titleIn.value.trim();
+            const description = descIn.value.trim();
+            const deadlineDate = dateIn.value;
+            const deadlineTime = timeIn.value || '23:59';
+            const priority = mode === 'create' ? state.addPriority : state.modalPriority;
+            let bad = false;
+            if (!title) { titleIn.classList.add('has-error'); titleErr.hidden = false; titleIn.focus(); bad = true; }
+            if (!deadlineDate) { dateIn.classList.add('has-error'); dateErr.hidden = false; bad = true; }
+            if (bad) return;
+
+            if (mode === 'modal' && state.modalTaskId) {
+              clearAlertsForTask(state.modalTaskId);
+              state.tasks = state.tasks.map((t) => (t.id === state.modalTaskId ? { ...t, title, description, priority, deadlineDate, deadlineTime } : t));
+              saveTasks();
+              closeModal();
+              renderAll();
+              pushToast('info', `Updated "${title}"`);
+            } else {
+              const newTask = { id: makeId('task'), title, description, category: 'General', priority, deadlineDate, deadlineTime, completed: false, completedAt: null, createdAt: new Date().toISOString() };
+              state.tasks = [newTask, ...state.tasks];
+              state.justAddedId = newTask.id;
+              window.setTimeout(() => { if (state.justAddedId === newTask.id) state.justAddedId = null; }, 1500);
+              saveTasks();
+              if (mode === 'modal') { closeModal(); if (state.activeTab === 'home') state.activeTab = 'dashboard'; }
+              else {
+                const nx = getPreset('tomorrow');
+                renderTaskForm(formEl, 'create', { title: '', description: '', priority: 'medium', deadlineDate: nx.deadlineDate, deadlineTime: nx.deadlineTime });
+              }
+              renderAll();
+              pushToast('success', `Added "${newTask.title}"`);
+              showDollySpeech({ text: `Got it! I'll watch the clock for "${trunc(newTask.title, 26)}".`, mood: priority === 'high' ? 'focused' : 'idle', tag: 'Added' }, 4600);
+            }
+          };
+        }
+
+        function openTaskModal(task, presetDate) {
+          state.modalOpen = true;
+          state.modalTaskId = task ? task.id : null;
+          state.modalPresetDate = presetDate || null;
+          document.getElementById('task-modal-title').textContent = task ? 'Edit Task' : 'Create New Task';
+          document.getElementById('task-modal-sub').textContent = task ? 'Update task details, priority, or deadline.' : 'Set a clear priority and deadline — Dolly will keep watch.';
+          const initial = task || { title: '', description: '', priority: 'medium', deadlineDate: presetDate || getPreset('tomorrow').deadlineDate, deadlineTime: '17:00' };
+          renderTaskForm(document.getElementById('modal-task-form'), 'modal', initial);
+          document.getElementById('task-modal-backdrop').hidden = false;
+          document.body.style.overflow = 'hidden';
+          window.setTimeout(() => { const inp = document.getElementById('modal-task-title'); if (inp) inp.focus(); }, 40);
+        }
+
+        function closeModal() {
+          state.modalOpen = false;
+          state.modalTaskId = null;
+          state.modalPresetDate = null;
+          document.getElementById('task-modal-backdrop').hidden = true;
+          document.body.style.overflow = '';
+        }
+
+        function openNewTask(presetDate) {
+          if (!presetDate && (state.activeTab === 'dashboard' || state.activeTab === 'tasks')) {
+            const p = document.getElementById('form-panel');
+            p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            p.classList.remove('is-highlighted');
+            void p.offsetWidth;
+            p.classList.add('is-highlighted');
+            window.setTimeout(() => { const i = document.getElementById('add-task-title'); if (i) i.focus(); }, 220);
+            window.setTimeout(() => p.classList.remove('is-highlighted'), 1000);
+            return;
+          }
+          openTaskModal(null, presetDate);
+        }
+
+        function jumpToTask(filter, taskId) {
+          if (filter === 'completed') { state.activeTab = 'completed'; state.activeFilter = 'completed'; }
+          else { state.activeTab = 'tasks'; state.activeFilter = filter; }
+          state.searchQuery = '';
+          const si = document.getElementById('search-input'); if (si) si.value = '';
+          document.getElementById('search-clear').hidden = true;
+          renderAll();
+          if (taskId) {
+            window.setTimeout(() => {
+              const card = document.getElementById(`task-card-${taskId}`);
+              if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              state.dollyFocusId = taskId;
+              renderTaskList(Date.now());
+              window.setTimeout(() => { if (state.dollyFocusId === taskId) { state.dollyFocusId = null; const c = document.getElementById(`task-card-${taskId}`); if (c) c.classList.remove('dolly-focus'); } }, 2200);
+            }, 90);
+          }
+        }
+
+        // === VIEW RENDERERS ===
+        function renderHero(stats, nowMs) {
+          const el = document.getElementById('view-home');
+          el.hidden = state.activeTab !== 'home';
+          if (el.hidden) return;
+          const now = new Date(nowMs);
+          const hDeg = ((now.getHours() % 12) + now.getMinutes() / 60) * 30;
+          const mDeg = (now.getMinutes() + now.getSeconds() / 60) * 6;
+          const sDeg = now.getSeconds() * 6;
+          const smart = getSmartDollyMessage(stats, nowMs);
+          const active = state.dollyOverride || smart;
+          const ticks = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((d) => `<span class="clock-tick" style="transform:rotate(${d}deg)"></span>`).join('');
+
+          el.innerHTML = `
+            <div class="hero-copy">
+              <div class="hero-brand-lockup">
+                ${buildHourglassHTML('hero', 'hero')}
+                <div class="hero-brand-text">
+                  <span class="hero-brand-name">DEADLINE</span>
+                  <span class="hero-brand-tagline">Your Time. Your World. Your Priorities.</span>
+                </div>
+              </div>
+              <h1 class="hero-title">Your day.<br/>Your goals.<span class="hero-title-gradient">Your success.</span></h1>
+              <p class="hero-subtitle">Meet your personal productivity companion. Organise your tasks, conquer deadlines and make every moment count.</p>
+              <div class="hero-cta-row">
+                <button type="button" class="btn-glow" id="hero-new-btn">${ICONS.plus17} New Task</button>
+                <button type="button" class="btn-glass" id="hero-dash-btn">Open Dashboard ${ICONS.arrowRight}</button>
+              </div>
+              <div class="hero-mini-stats">
+                <div><div class="hero-stat-value">${stats.pending}</div><div class="hero-stat-label">Active tasks</div></div>
+                <div><div class="hero-stat-value">${stats.overdue}</div><div class="hero-stat-label">Overdue</div></div>
+                <div><div class="hero-stat-value">${stats.completionRate}%</div><div class="hero-stat-label">Completed</div></div>
+              </div>
+            </div>
+            <div class="hero-stage">
+              <div class="hero-halo"></div>
+              <div class="hero-orbit-ring"></div>
+              <div class="hero-speech-bubble" role="status"><span class="hero-speech-tag">${esc(active.tag || 'Dolly · Live')}</span>${esc(active.text)}</div>
+              <div class="hero-pedestal">
+                ${buildDollyHTML(active.mood || 'idle', 'hero', 'hero')}
+                <div class="hero-dolly-label">${ICONS.sparkles13} DOLLY · 3D Assistant</div>
+              </div>
+              <div class="hero-float-clock" aria-label="Live analog clock">
+                <div class="analog-clock-face">${ticks}
+                  <span class="clock-hand hour" id="hero-hr" style="transform:rotate(${hDeg}deg)"></span>
+                  <span class="clock-hand minute" id="hero-min" style="transform:rotate(${mDeg}deg)"></span>
+                  <span class="clock-hand second" id="hero-sec" style="transform:rotate(${sDeg}deg)"></span>
+                  <span class="clock-pivot"></span>
+                </div>
+              </div>
+              <div class="hero-float-calendar">
+                <div class="mini-cal-month">${now.toLocaleDateString('en-US', { month: 'short' })}</div>
+                <div class="mini-cal-day">${now.getDate()}</div>
+                <div class="mini-cal-foot">${stats.dueSoon > 0 ? `${stats.dueSoon} due within 24h` : `${stats.pending} active`}</div>
+              </div>
+            </div>
+          `;
+          el.querySelector('#hero-new-btn').onclick = () => openNewTask();
+          el.querySelector('#hero-dash-btn').onclick = () => { state.activeTab = 'dashboard'; state.activeFilter = 'all'; renderAll(); };
+        }
+
+        function renderHeader(stats, nowMs) {
+          document.getElementById('nav-clock').textContent = formatClock(nowMs);
+          document.getElementById('nav-pending-count').textContent = stats.pending;
+          document.getElementById('nav-completed-count').textContent = stats.completed;
+          document.querySelectorAll('[data-nav]').forEach((b) => {
+            const on = b.dataset.nav === state.activeTab;
+            b.classList.toggle('active', on);
+            if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+          });
+          const pBtn = document.getElementById('profile-btn');
+          const userInit = initials(state.profile.name);
+          pBtn.innerHTML = userInit ? esc(userInit) : ICONS.user16;
+          pBtn.title = state.profile.name || 'Workspace settings';
+          pBtn.setAttribute('aria-expanded', String(state.menuOpen));
+          const pop = document.getElementById('profile-popover');
+          pop.hidden = !state.menuOpen;
+          if (state.menuOpen) {
+            pop.innerHTML = `
+              <div class="popover-head"><div class="popover-avatar">${userInit ? esc(userInit) : ICONS.user18}</div><div><div class="popover-name">${esc(state.profile.name || 'Your Workspace')}</div><div class="popover-role">${esc(state.profile.role || 'Personalise your display name')}</div></div></div>
+              <form class="popover-form" id="prof-form">
+                <div class="field"><label class="field-label" for="p-n">Display name</label><input id="p-n" class="input" placeholder="Enter your name" value="${esc(state.profile.name)}" maxlength="40"/></div>
+                <div class="field"><label class="field-label" for="p-r">Role (optional)</label><input id="p-r" class="input" placeholder="e.g., Designer, Student" value="${esc(state.profile.role)}" maxlength="40"/></div>
+                <button type="submit" class="btn-glow btn-sm btn-full">Save preferences</button>
+              </form>
+              ${stats.completed > 0 ? `<div class="popover-actions"><button type="button" class="popover-action danger" id="p-clear">${ICONS.trash} Clear completed (${stats.completed})</button></div>` : ''}
+            `;
+            pop.querySelector('#prof-form').onsubmit = (e) => {
+              e.preventDefault();
+              const nm = pop.querySelector('#p-n').value.trim();
+              const rl = pop.querySelector('#p-r').value.trim();
+              state.profile = { name: nm, role: rl };
+              saveProfile(); state.menuOpen = false; renderAll(); pushToast('success', nm ? `Saved display name: ${nm}` : 'Preferences saved');
+            };
+            const cl = pop.querySelector('#p-clear');
+            if (cl) cl.onclick = () => {
+              const rem = state.tasks.filter((t) => t.completed); state.tasks = state.tasks.filter((t) => !t.completed); saveTasks(); state.menuOpen = false; renderAll();
+              pushToast('warning', `Cleared ${rem.length} completed tasks`, 'Undo', () => { const ids = new Set(state.tasks.map((t) => t.id)); state.tasks = [...state.tasks, ...rem.filter((r) => !ids.has(r.id))]; saveTasks(); renderAll(); }, 5500);
+            };
+          }
+        }
+
+        function renderProgressInto(targetId, stats, activeFilter) {
+          const el = document.getElementById(targetId);
+          el.innerHTML = `
+            <div class="progress-main">
+              <div class="progress-meta"><span class="progress-label">Completion progress</span><span class="progress-ratio"><strong>${stats.completionRate}%</strong> · ${stats.completed} of ${stats.total} completed</span></div>
+              <div class="progress-track" role="progressbar" aria-valuenow="${stats.completionRate}" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:${stats.completionRate}%"></div></div>
+            </div>
+            <div class="priority-chips">
+              ${['high', 'medium', 'low'].map((p) => `<button type="button" class="prio-chip ${activeFilter === p ? 'active' : ''}" data-pc="${p}"><span class="dot ${p}"></span><span>${PRIORITY_META[p].label}</span><strong>${stats.byPriority[p].active}</strong></button>`).join('')}
+            </div>
+          `;
+          el.querySelectorAll('[data-pc]').forEach((b) => b.addEventListener('click', () => {
+            if (state.activeTab === 'completed') jumpToTask(b.dataset.pc);
+            else { state.activeFilter = state.activeFilter === b.dataset.pc ? 'all' : b.dataset.pc; renderAll(); }
+          }));
+        }
+
+        function renderComingUp(nowMs) {
+          const wrap = document.getElementById('coming-up-wrap');
+          const up = state.tasks.filter((t) => !t.completed).sort((a, b) => getDeadlineMs(a) - getDeadlineMs(b)).slice(0, 4);
+          if (!up.length) { wrap.innerHTML = ''; return; }
+          const n = up[0]; const rest = up.slice(1);
+          const nCd = getCountdown(n, nowMs);
+          wrap.innerHTML = `
+            <div class="coming-up-section">
+              <div class="section-heading-bar"><h2 class="section-kicker">${ICONS.flame} Coming Up Next</h2></div>
+              <div class="coming-up-grid">
+                <article class="glass-panel spotlight-card ${nCd.overdue ? 'is-overdue' : ''}">
+                  <div class="spotlight-top">
+                    <span class="spotlight-badge">${nCd.overdue ? 'Needs Attention' : 'Nearest Deadline'}</span>
+                    <span class="priority-badge ${n.priority}"><span class="dot ${n.priority}"></span>${PRIORITY_META[n.priority].label}</span>
+                  </div>
+                  <h3 class="spotlight-title">${esc(n.title)}</h3>
+                  <div class="spotlight-countdown">${esc(nCd.label)}</div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${getElapsedPct(n, nowMs)}%"></div></div>
+                  <div class="spotlight-meta">
+                    <span class="meta-text">Due ${esc(formatDeadline(n.deadlineDate, n.deadlineTime))}</span>
+                    <div style="display:inline-flex;gap:8px;">
+                      <button type="button" class="btn-glow btn-sm" id="spot-complete">${ICONS.check14} Complete</button>
+                      <button type="button" class="btn-glass btn-sm" id="spot-view">View ${ICONS.arrowRight}</button>
+                    </div>
+                  </div>
+                </article>
+                <div class="coming-queue">
+                  ${rest.length ? rest.map((t) => { const c = getCountdown(t, nowMs); return `<button type="button" class="queue-item" data-q="${t.id}"><div style="min-width:0"><div class="queue-item-title">${esc(t.title)}</div><div class="queue-item-sub"><span class="dot ${t.priority}"></span><span>${esc(formatDeadline(t.deadlineDate, t.deadlineTime))}</span></div></div><span class="queue-item-time ${c.overdue ? 'is-overdue' : ''}">${esc(c.compact)}</span></button>`; }).join('') : '<div class="glass-panel empty-box" style="padding:28px 18px"><div class="empty-desc">No additional deadlines queued.</div></div>'}
+                </div>
+              </div>
+            </div>
+          `;
+          wrap.querySelector('#spot-complete').onclick = () => toggleComplete(n.id);
+          wrap.querySelector('#spot-view').onclick = () => jumpToTask('all', n.id);
+          wrap.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => jumpToTask('all', b.dataset.q)));
+        }
+
+        function renderCalendar(nowMs) {
+          const wrap = document.getElementById('calendar-layout');
+          const byDate = new Map();
+          for (const t of state.tasks) { const arr = byDate.get(t.deadlineDate) || []; arr.push(t); byDate.set(t.deadlineDate, arr); }
+          const first = new Date(state.calYear, state.calMonth, 1);
+          const sw = first.getDay();
+          const dim = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+          const dip = new Date(state.calYear, state.calMonth, 0).getDate();
+          const cells = [];
+          for (let i = sw - 1; i >= 0; i -= 1) { const d = new Date(state.calYear, state.calMonth - 1, dip - i); cells.push({ key: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`, day: d.getDate(), outside: true }); }
+          for (let day = 1; day <= dim; day += 1) cells.push({ key: `${state.calYear}-${pad2(state.calMonth + 1)}-${pad2(day)}`, day, outside: false });
+          while (cells.length < 42) { const d = new Date(state.calYear, state.calMonth + 1, cells.length - sw - dim + 1); cells.push({ key: `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`, day: d.getDate(), outside: true }); }
+          const [sy, sm, sd] = state.calSelected.split('-').map(Number);
+          const selLabel = new Date(sy, sm - 1, sd).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+          const selTasks = byDate.get(state.calSelected) || [];
+
+          wrap.innerHTML = `
+            <div class="glass-panel calendar-card">
+              <div class="cal-header">
+                <h2 class="cal-month-title">${first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h2>
+                <div class="cal-nav-group">
+                  <button type="button" class="btn-glass btn-sm" id="cal-today">Today</button>
+                  <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month">${ICONS.chevL}</button>
+                  <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month">${ICONS.chevR}</button>
+                </div>
+              </div>
+              <div class="cal-weekdays">${WEEKDAYS.map((w) => `<div class="cal-weekday">${w}</div>`).join('')}</div>
+              <div class="cal-days">${cells.map((c) => {
+                const dt = byDate.get(c.key) || [];
+                return `<button type="button" class="cal-day-cell ${c.outside ? 'is-outside' : ''} ${c.key === todayKey ? 'is-today' : ''} ${c.key === state.calSelected ? 'is-selected' : ''}" data-day="${c.key}">
+                  <span class="cal-day-num">${c.day}</span>
+                  ${dt.length ? `<span class="cal-dots">${dt.slice(0, 4).map((t) => `<span class="cal-dot ${t.completed ? 'done' : t.priority}"></span>`).join('')}</span>` : ''}
+                </button>`;
+              }).join('')}</div>
+            </div>
+            <aside class="glass-panel day-agenda-card">
+              <div><h3 class="day-agenda-title">${selLabel}</h3><p class="day-agenda-sub">${selTasks.length} ${selTasks.length === 1 ? 'deadline' : 'deadlines'} scheduled</p></div>
+              ${selTasks.length ? `<div class="coming-queue">${selTasks.map((t) => `<div class="queue-item" style="cursor:default"><div style="min-width:0;flex:1"><div class="queue-item-title" style="${t.completed ? 'text-decoration:line-through;opacity:0.65' : ''}">${esc(t.title)}</div><div class="queue-item-sub"><span class="dot ${t.priority}"></span><span>${PRIORITY_META[t.priority].label} · ${esc(getCountdown(t, nowMs).label)}</span></div></div><div style="display:inline-flex;gap:6px"><button type="button" class="btn-glass btn-sm" data-cal-done="${t.id}">${t.completed ? 'Undo' : 'Done'}</button><button type="button" class="btn-glass btn-sm" data-cal-edit="${t.id}">Edit</button></div></div>`).join('')}</div>` : '<div class="empty-box" style="padding:24px 12px"><div class="empty-desc">No deadlines on this day yet.</div></div>'}
+              <button type="button" class="btn-glow btn-sm btn-full" id="cal-add-day">${ICONS.plus15} Add task for this day</button>
+            </aside>
+          `;
+          wrap.querySelector('#cal-today').onclick = () => { state.calYear = todayObj.getFullYear(); state.calMonth = todayObj.getMonth(); state.calSelected = todayKey; renderCalendar(Date.now()); };
+          wrap.querySelector('#cal-prev').onclick = () => { const d = new Date(state.calYear, state.calMonth - 1, 1); state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); renderCalendar(Date.now()); };
+          wrap.querySelector('#cal-next').onclick = () => { const d = new Date(state.calYear, state.calMonth + 1, 1); state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); renderCalendar(Date.now()); };
+          wrap.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => { state.calSelected = b.dataset.day; renderCalendar(Date.now()); }));
+          wrap.querySelectorAll('[data-cal-done]').forEach((b) => b.addEventListener('click', () => toggleComplete(b.dataset.calDone)));
+          wrap.querySelectorAll('[data-cal-edit]').forEach((b) => b.addEventListener('click', () => { const t = state.tasks.find((x) => x.id === b.dataset.calEdit); if (t) openTaskModal(t); }));
+          wrap.querySelector('#cal-add-day').onclick = () => openNewTask(state.calSelected);
+        }
+
+        function renderDolly(stats, nowMs) {
+          const dock = document.getElementById('dolly-dock');
+          const sideCol = document.getElementById('side-column');
+          const compWrap = document.getElementById('completed-dolly-wrap');
+          if (state.activeTab === 'completed') {
+            if (dock.parentElement !== compWrap) compWrap.appendChild(dock);
+          } else if (dock.parentElement !== sideCol) {
+            sideCol.insertBefore(dock, sideCol.firstChild);
+          }
+          const smart = getSmartDollyMessage(stats, nowMs);
+          const active = state.dollyOverride || smart;
+          const mood = active.mood || 'idle';
+          document.getElementById('dolly-bubble').className = `dolly-bubble mood-${mood} ${state.bubbleVisible && !state.dollyPanelOpen ? 'is-visible' : ''}`;
+          document.getElementById('dolly-bubble-tag').textContent = active.tag || 'Dolly';
+          document.getElementById('dolly-bubble-text').textContent = active.text;
+          document.getElementById('dolly-caption').textContent = active.text;
+          document.getElementById('dolly-status-dot').className = `dolly-status-dot mood-${mood}`;
+          document.getElementById('dolly-dock-character').innerHTML = buildDollyHTML(mood, 'dock', 'dock');
+          const sb = document.getElementById('dolly-summary-btn');
+          sb.textContent = state.dollyPanelOpen ? 'Hide Summary' : 'Ask Dolly';
+          sb.setAttribute('aria-expanded', String(state.dollyPanelOpen));
+          document.getElementById('dolly-stage-btn').setAttribute('aria-expanded', String(state.dollyPanelOpen));
+
+          const panel = document.getElementById('dolly-panel');
+          panel.hidden = !state.dollyPanelOpen;
+          if (state.dollyPanelOpen) {
+            const sum = getDollySummary(nowMs);
+            const nc = sum.nextTask ? getCountdown(sum.nextTask, nowMs) : null;
+            panel.innerHTML = `
+              <div class="dolly-panel-head"><div><div class="dolly-panel-title">Dolly · Deadline Assistant</div><div class="dolly-panel-sub">Live snapshot from your tasks</div></div><button type="button" class="modal-close" id="dp-close" aria-label="Close panel">${ICONS.x15}</button></div>
+              <div class="dolly-panel-quote">${esc(active.text)}</div>
+              <div class="dolly-metrics">
+                <div class="dolly-metric"><span>Pending</span><strong>${sum.pendingCount}</strong></div>
+                <div class="dolly-metric warn"><span>Upcoming</span><strong>${sum.upcomingCount}</strong></div>
+                <div class="dolly-metric danger"><span>Overdue</span><strong>${sum.overdueCount}</strong></div>
+                <div class="dolly-metric accent"><span>High priority</span><strong>${sum.highPriorityCount}</strong></div>
+              </div>
+              <div class="dolly-next-box"><div class="dolly-next-label">Suggested next task</div>${sum.nextTask ? `<div class="dolly-next-title">${esc(sum.nextTask.title)}</div><div class="dolly-next-time ${nc.overdue ? 'is-overdue' : ''}">${esc(nc.label)}</div>` : `<div class="dolly-next-title">${state.tasks.length ? 'All tasks completed!' : 'No pending tasks yet.'}</div>`}</div>
+              <div class="dolly-panel-actions"><button type="button" class="btn-glow btn-sm btn-full" id="dp-show">Show My Tasks ${ICONS.arrowRight}</button><button type="button" class="btn-glass btn-sm" id="dp-tip">Tip</button></div>
+            `;
+            panel.querySelector('#dp-close').onclick = () => { state.dollyPanelOpen = false; renderDolly(computeStats(Date.now()), Date.now()); };
+            panel.querySelector('#dp-show').onclick = () => { state.dollyPanelOpen = false; jumpToTask(sum.recommendedFilter, sum.nextTask ? sum.nextTask.id : undefined); };
+            panel.querySelector('#dp-tip').onclick = () => { state.dollyPanelOpen = false; const m = getSmartDollyMessage(computeStats(Date.now()), Date.now()); showDollySpeech({ text: m.text, mood: m.mood === 'idle' ? 'greeting' : m.mood, tag: m.tag }, 5400); };
+          }
+        }
+
+        function toggleComplete(id) {
+          const t = state.tasks.find((x) => x.id === id);
+          if (!t) return;
+          const next = !t.completed;
+          state.tasks = state.tasks.map((x) => (x.id === id ? { ...x, completed: next, completedAt: next ? new Date().toISOString() : null } : x));
+          saveTasks();
+          renderAll();
+          if (next) {
+            const left = state.tasks.filter((x) => !x.completed).length;
+            showDollySpeech({ text: left === 0 ? "Yay! You completed all your tasks. I'm proud of you!" : `Yay! Great job finishing "${trunc(t.title, 26)}"!`, mood: left === 0 ? 'excited' : 'happy', tag: left === 0 ? 'Proud of you!' : 'Celebration' }, 5400);
+            pushToast('success', `Completed "${t.title}"`, 'Undo', () => { state.tasks = state.tasks.map((x) => (x.id === id ? { ...x, completed: false, completedAt: null } : x)); saveTasks(); renderAll(); });
+          } else {
+            pushToast('info', `Moved "${t.title}" back to pending`);
+          }
+        }
+
+        function renderTaskList(nowMs) {
+          const ef = state.activeTab === 'completed' ? 'completed' : state.activeFilter;
+          const q = state.searchQuery.trim().toLowerCase();
+          const list = state.tasks
+            .filter((t) => {
+              const mf = ef === 'pending' ? !t.completed : ef === 'completed' ? t.completed : ef === 'overdue' ? isOverdue(t, nowMs) : ['high', 'medium', 'low'].includes(ef) ? t.priority === ef : true;
+              if (!mf) return false;
+              if (!q) return true;
+              return t.title.toLowerCase().includes(q) || (t.description || '').toLowerCase().includes(q) || (t.category || '').toLowerCase().includes(q) || t.priority.toLowerCase().includes(q);
+            })
+            .sort((a, b) => {
+              if (ef !== 'completed' && state.sortBy !== 'title-asc' && a.completed !== b.completed) return a.completed ? 1 : -1;
+              if (state.sortBy === 'deadline-desc') return getDeadlineMs(b) - getDeadlineMs(a);
+              if (state.sortBy === 'priority-desc') { const d = PRIORITY_META[b.priority].weight - PRIORITY_META[a.priority].weight; return d !== 0 ? d : getDeadlineMs(a) - getDeadlineMs(b); }
+              if (state.sortBy === 'created-desc') return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+              if (state.sortBy === 'title-asc') return a.title.localeCompare(b.title);
+              return getDeadlineMs(a) - getDeadlineMs(b);
+            });
+
+          document.getElementById('list-title').textContent = state.activeTab === 'completed' ? 'Completed Tasks' : 'Task List';
+          document.getElementById('list-count').textContent = String(list.length);
+
+          const fp = document.getElementById('filter-pills');
+          fp.hidden = state.activeTab === 'completed';
+          if (!fp.hidden) {
+            fp.innerHTML = [['all', 'All'], ['pending', 'Pending'], ['overdue', 'Overdue'], ['completed', 'Completed'], ['high', 'High'], ['medium', 'Medium'], ['low', 'Low']]
+              .map(([id, lbl]) => `<button type="button" role="tab" aria-selected="${ef === id}" class="filter-pill ${ef === id ? 'active' : ''}" data-fp="${id}">${lbl}</button>`)
+              .join('');
+            fp.querySelectorAll('[data-fp]').forEach((b) => b.addEventListener('click', () => { state.activeFilter = b.dataset.fp; renderAll(); }));
+          }
+
+          const tc = document.getElementById('tasks-container');
+          if (!list.length) {
+            tc.innerHTML = `<div class="glass-panel empty-box"><span class="empty-icon">${state.activeTab === 'completed' ? ICONS.checkCircle24 : ICONS.inbox}</span><div class="empty-title">${!state.tasks.length ? 'Your planner is waiting for its first task!' : state.activeTab === 'completed' ? 'No completed tasks yet' : 'No tasks match this view'}</div><p class="empty-desc">${!state.tasks.length ? 'Add your first activity and let Dolly help you manage your deadlines.' : 'Try clearing your search or choosing another filter.'}</p><div class="empty-actions">${(ef !== 'all' || state.searchQuery) ? '<button type="button" class="btn-glass btn-sm" id="em-reset">Reset filters</button>' : ''}${!state.tasks.length ? `<button type="button" class="btn-glow" id="em-add-first">${ICONS.plus17} Add Your First Task</button>` : ''}</div></div>`;
+            const r = tc.querySelector('#em-reset'); if (r) r.onclick = () => { state.activeFilter = state.activeTab === 'completed' ? 'completed' : 'all'; state.searchQuery = ''; document.getElementById('search-input').value = ''; document.getElementById('search-clear').hidden = true; renderAll(); };
+            const af = tc.querySelector('#em-add-first'); if (af) af.onclick = () => openTaskModal(null);
+            return;
+          }
+
+          tc.innerHTML = `<div class="task-list">${list.map((t) => {
+            const cd = getCountdown(t, nowMs);
+            return `<article id="task-card-${t.id}" class="task-row priority-${t.priority} ${t.completed ? 'is-completed' : cd.overdue ? 'is-overdue' : ''} ${state.justAddedId === t.id ? 'just-added' : ''} ${state.dollyFocusId === t.id ? 'dolly-focus' : ''} ${state.deletingIds.has(t.id) ? 'is-deleting' : ''}" data-task-id="${t.id}">
+              <button type="button" class="task-check ${t.completed ? 'checked' : ''}" data-toggle="${t.id}" aria-label="${t.completed ? 'Undo' : 'Complete'} ${esc(t.title)}">${t.completed ? ICONS.check13 : ''}</button>
+              <div class="task-main">
+                <div class="task-title">${esc(t.title)}</div>
+                ${t.description ? `<p class="task-desc">${esc(t.description)}</p>` : ''}
+                <div class="task-meta">
+                  <span class="priority-badge ${t.priority}"><span class="dot ${t.priority}"></span>${PRIORITY_META[t.priority].label}</span>
+                  <span class="meta-text">${ICONS.calendar12} ${esc(formatDeadline(t.deadlineDate, t.deadlineTime))}</span>
+                  <span class="meta-countdown ${cd.cls}" data-cd="${t.id}">${!t.completed && !cd.overdue ? `${ICONS.clock11} ` : ''}<span class="cd-text">${esc(cd.overdue ? cd.label.toUpperCase() : cd.label)}</span></span>
+                </div>
+              </div>
+              <div class="task-actions">
+                <button type="button" class="action-icon-btn" data-edit="${t.id}" aria-label="Edit ${esc(t.title)}">${ICONS.pencil}</button>
+                <button type="button" class="action-icon-btn delete" data-delete="${t.id}" aria-label="Delete ${esc(t.title)}">${ICONS.trash}</button>
+              </div>
+            </article>`;
+          }).join('')}</div>`;
+
+          tc.querySelectorAll('[data-toggle]').forEach((b) => b.addEventListener('click', () => toggleComplete(b.dataset.toggle)));
+          tc.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => { const t = state.tasks.find((x) => x.id === b.dataset.edit); if (t) openTaskModal(t); }));
+          tc.querySelectorAll('[data-delete]').forEach((b) => b.addEventListener('click', () => {
+            const id = b.dataset.delete; const t = state.tasks.find((x) => x.id === id); if (!t) return;
+            state.deletingIds.add(id); const row = tc.querySelector(`[data-task-id="${id}"]`); if (row) row.classList.add('is-deleting');
+            window.setTimeout(() => { state.deletingIds.delete(id); state.tasks = state.tasks.filter((x) => x.id !== id); saveTasks(); renderAll(); pushToast('danger', `Deleted "${t.title}"`, 'Undo', () => { if (!state.tasks.some((x) => x.id === t.id)) { state.tasks = [t, ...state.tasks]; saveTasks(); renderAll(); } }, 5000); }, 180);
+          }));
+        }
+
+        function renderAll() {
+          const nowMs = Date.now();
+          const stats = computeStats(nowMs);
+          renderHeader(stats, nowMs);
+          renderHero(stats, nowMs);
+
+          const isDash = state.activeTab === 'dashboard';
+          const isTasks = state.activeTab === 'tasks';
+          const isComp = state.activeTab === 'completed';
+          const isCal = state.activeTab === 'calendar';
+
+          document.getElementById('view-dashboard-top').hidden = !isDash;
+          document.getElementById('view-tasks-top').hidden = !isTasks;
+          document.getElementById('view-completed-top').hidden = !isComp;
+          document.getElementById('view-calendar').hidden = !isCal;
+
+          const wb = document.getElementById('workbench');
+          wb.hidden = !(isDash || isTasks || isComp);
+          wb.classList.toggle('single-col', isComp);
+          document.getElementById('side-column').hidden = isComp;
+
+          if (isDash) {
+            document.getElementById('dash-date').textContent = formatHeaderDate(nowMs);
+            document.getElementById('dash-greeting').textContent = state.profile.name.trim() ? `Welcome back, ${state.profile.name.trim().split(/\s+/)[0]}.` : 'Welcome back.';
+            const safeTotal = stats.total || 1;
+            const cards = [
+              { id: 'all', tone: 'tone-total', lbl: 'Total Tasks', val: stats.total, pct: stats.total ? 100 : 0, ic: ICONS.listTodo },
+              { id: 'pending', tone: 'tone-pending', lbl: 'Pending', val: stats.pending, pct: Math.round((stats.pending / safeTotal) * 100), ic: ICONS.clock17 },
+              { id: 'completed', tone: 'tone-completed', lbl: 'Completed', val: stats.completed, pct: stats.completionRate, ic: ICONS.checkCircle17 },
+              { id: 'overdue', tone: 'tone-overdue', lbl: 'Overdue', val: stats.overdue, pct: Math.round((stats.overdue / safeTotal) * 100), ic: ICONS.alertCircle17 },
+            ];
+            const sg = document.getElementById('stats-grid');
+            sg.innerHTML = cards.map((c) => `<button type="button" class="glass-panel stat-card ${c.tone} ${state.activeFilter === c.id ? 'active' : ''}" data-sc="${c.id}"><div class="stat-top"><span class="stat-label">${c.lbl}</span><span class="stat-icon">${c.ic}</span></div><div class="stat-number">${c.val}</div><div class="stat-bar"><div class="stat-bar-fill" style="width:${c.pct}%"></div></div></button>`).join('');
+            sg.querySelectorAll('[data-sc]').forEach((b) => b.addEventListener('click', () => { state.activeFilter = state.activeFilter === b.dataset.sc && b.dataset.sc !== 'all' ? 'all' : b.dataset.sc; renderAll(); }));
+            renderProgressInto('dash-progress', stats, state.activeFilter);
+            renderComingUp(nowMs);
+          }
+
+          if (isComp) renderProgressInto('comp-progress', stats, 'completed');
+          if (isCal) renderCalendar(nowMs);
+          if (isDash || isTasks || isComp) { renderTaskList(nowMs); renderDolly(stats, nowMs); }
+        }
+
+        // Live 1s Clock & Countdowns
+        let lastOverdue = computeStats(Date.now()).overdue;
+        function tick() {
+          const nowMs = Date.now();
+          document.getElementById('nav-clock').textContent = formatClock(nowMs);
+          if (state.activeTab === 'home') {
+            const n = new Date(nowMs);
+            const hr = document.getElementById('hero-hr');
+            const mn = document.getElementById('hero-min');
+            const sc = document.getElementById('hero-sec');
+            if (hr) hr.style.transform = `rotate(${((n.getHours() % 12) + n.getMinutes() / 60) * 30}deg)`;
+            if (mn) mn.style.transform = `rotate(${(n.getMinutes() + n.getSeconds() / 60) * 6}deg)`;
+            if (sc) sc.style.transform = `rotate(${n.getSeconds() * 6}deg)`;
+          }
+          checkDeadlineAlerts(nowMs);
+          const stats = computeStats(nowMs);
+          if (stats.overdue !== lastOverdue) { lastOverdue = stats.overdue; renderAll(); return; }
+          for (const t of state.tasks) {
+            const el = document.querySelector(`[data-cd="${t.id}"]`);
+            if (!el) continue;
+            const c = getCountdown(t, nowMs);
+            el.className = `meta-countdown ${c.cls}`;
+            const tx = el.querySelector('.cd-text');
+            if (tx) tx.textContent = c.overdue ? c.label.toUpperCase() : c.label;
+          }
+        }
+
+        // Cursor Spotlight + Parallax + All Dolly Eye Tracking
+        let pRaf = 0;
+        window.addEventListener('pointermove', (e) => {
+          if (pRaf) cancelAnimationFrame(pRaf);
+          pRaf = requestAnimationFrame(() => {
+            const w = Math.max(window.innerWidth || 1280, 1);
+            const h = Math.max(window.innerHeight || 800, 1);
+            const root = document.documentElement.style;
+            root.setProperty('--mx', `${((e.clientX / w) * 100).toFixed(2)}%`);
+            root.setProperty('--my', `${((e.clientY / h) * 100).toFixed(2)}%`);
+            root.setProperty('--px', `${((e.clientX / w - 0.5) * 2).toFixed(3)}`);
+            root.setProperty('--py', `${((e.clientY / h - 0.5) * 2).toFixed(3)}`);
+
+            document.querySelectorAll('[data-dolly-rig]').forEach((rig) => {
+              if (!rig.getBoundingClientRect) return;
+              const r = rig.getBoundingClientRect();
+              if (!r.width) return;
+              const dx = (e.clientX - (r.left + r.width / 2)) / Math.max(w * 0.35, 220);
+              const dy = (e.clientY - (r.top + r.height * 0.36)) / Math.max(h * 0.35, 220);
+              const cx = Math.max(-1, Math.min(1, dx));
+              const cy = Math.max(-1, Math.min(1, dy));
+              rig.style.setProperty('--eye-x', `${(cx * 2.6).toFixed(2)}px`);
+              rig.style.setProperty('--eye-y', `${(cy * 2.0).toFixed(2)}px`);
+              rig.style.setProperty('--dolly-ry', `${(cx * 15).toFixed(2)}deg`);
+              rig.style.setProperty('--dolly-rx', `${(-cy * 10).toFixed(2)}deg`);
+            });
+          });
+        }, { passive: true });
+
+        // Twinkling Stardust Canvas Particles
+        (function initParticles() {
+          const canvas = document.getElementById('cosmic-canvas');
+          if (!canvas || !canvas.getContext) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          const colors = ['#e9d5ff', '#fbcfe8', '#c4b5fd', '#bae6fd', '#f472b6'];
+          let w = 0, h = 0;
+          const resize = () => { w = canvas.width = window.innerWidth || 1280; h = canvas.height = window.innerHeight || 800; };
+          resize();
+          window.addEventListener('resize', resize);
+          const pts = Array.from({ length: 48 }, () => ({
+            x: Math.random() * w, y: Math.random() * h, r: 0.9 + Math.random() * 2.1,
+            vx: (Math.random() - 0.5) * 0.18, vy: -0.06 - Math.random() * 0.15,
+            a: 0.25 + Math.random() * 0.6, p: Math.random() * Math.PI * 2,
+            c: colors[Math.floor(Math.random() * colors.length)],
+          }));
+          const draw = (t) => {
+            ctx.clearRect(0, 0, w, h);
+            for (const q of pts) {
+              q.x += q.vx; q.y += q.vy;
+              if (q.y < -8) { q.y = h + 8; q.x = Math.random() * w; }
+              if (q.x < -8) q.x = w + 8; if (q.x > w + 8) q.x = -8;
+              ctx.globalAlpha = q.a * (0.55 + 0.45 * Math.sin(t * 0.0014 + q.p));
+              ctx.fillStyle = q.c; ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(draw);
+          };
+          requestAnimationFrame(draw);
+        })();
+
+        // Wire Navigation & Controls
+        document.getElementById('brand-home-btn').addEventListener('click', () => { state.activeTab = 'home'; renderAll(); });
+        document.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => {
+          state.activeTab = b.dataset.nav;
+          state.activeFilter = state.activeTab === 'completed' ? 'completed' : 'all';
+          renderAll();
+        }));
+        ['dash-new-btn', 'tasks-new-btn', 'completed-new-btn', 'cal-new-btn'].forEach((id) => {
+          document.getElementById(id).addEventListener('click', () => openNewTask());
+        });
+
+        const toggleDolly = (e) => { e.stopPropagation(); state.dollyPanelOpen = !state.dollyPanelOpen; renderDolly(computeStats(Date.now()), Date.now()); };
+        document.getElementById('dolly-stage-btn').addEventListener('click', toggleDolly);
+        document.getElementById('dolly-summary-btn').addEventListener('click', toggleDolly);
+        const bubble = document.getElementById('dolly-bubble');
+        bubble.addEventListener('mouseenter', () => { state.bubbleHovered = true; if (bubbleTimer) window.clearTimeout(bubbleTimer); });
+        bubble.addEventListener('mouseleave', () => { state.bubbleHovered = false; bubbleTimer = window.setTimeout(() => { state.bubbleVisible = false; renderDolly(computeStats(Date.now()), Date.now()); }, 2600); });
+
+        document.getElementById('profile-btn').addEventListener('click', (e) => { e.stopPropagation(); state.menuOpen = !state.menuOpen; renderHeader(computeStats(Date.now()), Date.now()); });
+        document.addEventListener('click', (e) => {
+          if (state.menuOpen && !document.getElementById('profile-wrap').contains(e.target)) { state.menuOpen = false; renderHeader(computeStats(Date.now()), Date.now()); }
+          if (state.dollyPanelOpen && !document.getElementById('dolly-dock').contains(e.target)) { state.dollyPanelOpen = false; renderDolly(computeStats(Date.now()), Date.now()); }
+        });
+
+        const si = document.getElementById('search-input');
+        const sc = document.getElementById('search-clear');
+        si.addEventListener('input', () => { state.searchQuery = si.value; sc.hidden = !state.searchQuery; renderTaskList(Date.now()); });
+        sc.addEventListener('click', () => { state.searchQuery = ''; si.value = ''; sc.hidden = true; renderTaskList(Date.now()); si.focus(); });
+        document.getElementById('sort-select').addEventListener('change', (e) => { state.sortBy = e.target.value; renderTaskList(Date.now()); });
+
+        document.getElementById('task-modal-close').addEventListener('click', closeModal);
+        document.getElementById('task-modal-backdrop').addEventListener('mousedown', (e) => { if (e.target === e.currentTarget) closeModal(); });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (state.modalOpen) closeModal();
+            if (state.menuOpen) { state.menuOpen = false; renderHeader(computeStats(Date.now()), Date.now()); }
+            if (state.dollyPanelOpen) { state.dollyPanelOpen = false; renderDolly(computeStats(Date.now()), Date.now()); }
+            return;
+          }
+          if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !state.modalOpen) {
+            const tag = (e.target && e.target.tagName ? e.target.tagName : '').toLowerCase();
+            if (!['input', 'textarea', 'select'].includes(tag)) { e.preventDefault(); openNewTask(); }
+          }
+        });
+
+        // Boot
+        const tmr = getPreset('tomorrow');
+        renderTaskForm(document.getElementById('add-task-form'), 'create', { title: '', description: '', priority: 'medium', deadlineDate: tmr.deadlineDate, deadlineTime: tmr.deadlineTime });
+        renderAll();
+
+        window.setTimeout(() => { document.getElementById('splash-screen').classList.add('is-done'); }, 780);
+        bubbleTimer = window.setTimeout(() => { if (!state.bubbleHovered) { state.bubbleVisible = false; renderDolly(computeStats(Date.now()), Date.now()); } }, 5400);
+        moodTimer = window.setTimeout(() => { state.dollyOverride = null; renderDolly(computeStats(Date.now()), Date.now()); if (state.activeTab === 'home') renderHero(computeStats(Date.now()), Date.now()); }, 5800);
+        checkDeadlineAlerts(Date.now());
+        window.setInterval(tick, 1000);
+      })();
+    </script>
+  </body>
+</html>
